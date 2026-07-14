@@ -2,25 +2,30 @@
 
 ## Pre-Requesites
 
-1. Create a GitHub account if you don't have it already. If you prefer to work on a new fresh Github account, you can create a throway email in Hotmail or Yahoo Mail. 
+1. Create a GitHub account if you don't have it already. If you prefer to work on a new fresh Github account, you can create a throway email in Hotmail or Yahoo Mail. (NOTE: NEEDS TO BE A PERSONAL ACCOUNT, NOT BMW)
 
     1. Create a new repository called "academy" and <strong>make it Public</strong>.
     2. Make sure the "Actions" tab is enabled on the GitHub page.
     3. Generate an SSH Key and configure it on GitHub to make sure you have the right permissions to Read and Write to the repository.
-        1. Execute the command 'ssh-keygen -t ed25519 -C "academy"'
-            1. The default name and location is "../.ssh/id_ed25519", you can change it if you want, but the rest of the instructions use the default naming.
-        2. Copy the content of the file "id_ed25519.pub".
+        1. Execute the command ssh-keygen -t ed25519 -C "academy"
+            1. For the first input, copy the path inside the ( ) -> The message should look like "Enter file in which to save the key (xxx)"
+            Change the last part "id_ed25519" by "academy_2026" and paste it in the first input
+            2. **For the other inputs, just press Enter**
+        2. Copy the content of the file "academy_2026.pub".
         3. Go to GitHub Settings (Click on your image on the top right corner of Github and select "Settings") and then "SSH and GPG keys"
         4. Press "New SSH key" and Paste the content you copied in the previous steps.
-    4. To add the ssh key locally to use it with git cli, just run the command "ssh-add id_ed25519"
+    4. To add the ssh key locally to use it with git cli, just run the command "ssh-add academy_2026"
     
-         NOTE: If you need to manually start the ssh-agent you can run the command ````eval $(ssh-agent -s) ````
+         **MUST READ: If you need to manually start the ssh-agent you can run the command ````eval $(ssh-agent -s) ````**
 
 ## Import the exercise code and create the first workflow
 
+**MUST READ: Do not run the commands on Github (that appear on your empty new repo) to add the README file, you should execute the commands below to initiate the Github Repository**
+
+**MUST READ: The git commands should be executed INSIDE the base_code folder. The Goal is to push the code to the new repo you created in the pre-requesites.**
+
 1. Follow the instructions for SSH clone (They are below) to import the backend project that was implemented in the previous modules and create the "main" branch. After this, you should be able to see the base code for our exercise on GitHub.
 
-- **NOTE: Do not run the commands on Github to add the README file, you should execute the commands below to initiate the Github Repository with the code inside the "base_code" folder in the resources folder**
     ```
     # Execute the commands below inside the "base_code" folder
     git init
@@ -73,7 +78,7 @@
 
 5. Now let's list the docker images in the workflow and confirm that indeed the docker image was created.
     - Use the command "docker image ls" 
-    - Transform the previous step instead of creating a new one by using a multi-line command (Example: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun)x
+    - Transform the previous step instead of creating a new one by using a multi-line command (Example: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#jobsjob_idstepsrun -> Check "A multi-line command" example)
     - Check in the GitHub run logs at the end of the build docker image step you should see the image listed.
 
 6. As you have seen it is hard to see the output of your "docker image ls" command when you have a command that outputs so much logs like "docker build". Separate the "docker image ls" in its own step.
@@ -83,7 +88,7 @@
 You can use GitHub Expressions (e.g. ````${{ ... }}````) to reference different types of context throughout your workflow. These expressions allow you to dynamically access values like environment variables, secrets, inputs, job outputs, and built-in GitHub metadata. 
 They can be used in various places such as run commands, with blocks, if conditionals, and step/job names. For example, you can write run: echo ````${{ env.MY_VAR }}```` to use an environment variable, or pass ````${{ secrets.API_KEY }}```` as an input to an action.
 
-You can replace the "env" and "secrets" contexts you saw in the above text, but any other context (https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/accessing-contextual-information-about-workflow-runs#about-contexts) you want to access.
+You can replace the "env" and "secrets" contexts you saw in the above text, by any other context (https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#available-contexts) you want to access.
 
 ## Create a custom action for the maven build step
 
@@ -177,8 +182,8 @@ You can replace the "env" and "secrets" contexts you saw in the above text, but 
     docker save -o replace_with_file_name_with_extension replace_with_image_name
     ```
 
-4. After you have the docker image saved in a file we need to upload it. Let's use the upload-artifact action from Github (Instructions here -> https://github.com/actions/upload-artifact?tab=readme-ov-file#upload-an-individual-file)
-   <strong>NOTE: You only need to copy the "upload-artifact" step from the example and adapt the parameters to your needs.</strong>
+4. After you have the docker image saved in a file we need to upload it. Let's use the upload-artifact action from Github (Instructions here -> https://github.com/actions/upload-artifact?tab=readme-ov-file#upload-an-individual-file-unzipped)
+   <strong>MUST READ: You only need to copy the "upload-artifact" step from the example and adapt the parameters to your needs.</strong>
     - For the name, declare another environment variable because you will need to re-use it after. (Note: Call it "artifact_name") 
     - For the path, make it dynamic and use the environment variable inside the string to declare the file.
     - NOTE: to use the env variable inside quotation marks "" write it like ${{ env.replace_with_env_name }}
